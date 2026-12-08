@@ -1,0 +1,102 @@
+
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+
+# Python build and distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.okfenv/
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# Environment Variables and Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# API keys and credentials
+secrets/
+credentials/
+*.pem
+*.key
+
+# ==========================================
+# Testing and Coverage
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+test-results/
+
+# ==========================================
+# Type Checking and Linting
+# ==========================================
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# ==========================================
+# IDE and Editors
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Operating System
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Logs and Temporary Files
+# ==========================================
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# ==========================================
+# Database and Local Runtime Files
+# ==========================================
+*.sqlite3
+*.db
+*.pid
+
+# ==========================================
+# Local Application Data
+# ==========================================
+data/
+.cache/
+.cache_*/
+
+# ==========================================
+# Documentation Build Artifacts
+# ==========================================
+site/
+docs/_build/
