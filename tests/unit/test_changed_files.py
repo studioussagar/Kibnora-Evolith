@@ -1,8 +1,6 @@
 from app.git.commits import get_changed_files
 from app.events.models import Change_Types
 from git import Repo
-from pathlib import Path
-
 
 def create_repo(tmp_path):
     repo = Repo.init(tmp_path)
@@ -26,6 +24,8 @@ def test_initial_commit(tmp_path):
     changes = get_changed_files(repo= repo, commit = commit)
 
     assert len(changes) == 2
+    assert changes[0].path == "api.py"
+    assert changes[0].old_path is None
     assert all(change.change_type == Change_Types.A for change in changes)
 
 def test_added_file_commit(tmp_path):
