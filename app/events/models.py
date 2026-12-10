@@ -1,9 +1,16 @@
 from pydantic import BaseModel
 from enum import Enum
 
+class Change_Types(Enum):
+    A = "A"
+    M = "M"
+    D = "D"
+    R = "R"
+
 class ChangedFile(BaseModel):
     path:str
-    change_type: str
+    change_type: Change_Types
+    old_path : str | None = None
 
 class Provenance(Enum):
     CK = "CK"
