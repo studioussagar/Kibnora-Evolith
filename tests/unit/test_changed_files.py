@@ -21,7 +21,7 @@ def test_initial_commit(tmp_path):
 
     commit = repo.index.commit("Initial Commit: Test")
 
-    changes = get_changed_files(repo= repo, commit = commit)
+    changes = get_changed_files(commit = commit)
 
     assert len(changes) == 2
     assert changes[0].path == "api.py"
@@ -41,7 +41,7 @@ def test_added_file_commit(tmp_path):
 
     commit2 = repo.index.commit("Initial Commit:2")    
 
-    changes = get_changed_files(repo= repo, commit = commit2)
+    changes = get_changed_files(commit = commit2)
 
     assert len(changes) == 1
     assert changes[0].path == "api.py"
@@ -62,7 +62,7 @@ def test_modify_file_commit(tmp_path):
 
     commit2 = repo.index.commit("Modify Commit:2")    
 
-    changes = get_changed_files(repo= repo, commit = commit2)
+    changes = get_changed_files(commit = commit2)
 
     assert len(changes) == 1
     assert changes[0].path == "main.py"
@@ -83,7 +83,7 @@ def test_deleted_file_commit(tmp_path):
 
     commit2 = repo.index.commit("Deleted File Commit:2")    
 
-    changes = get_changed_files(repo= repo, commit = commit2)
+    changes = get_changed_files(commit = commit2)
 
     assert len(changes) == 1
     assert changes[0].path == "database.py"
@@ -103,7 +103,7 @@ def test_renamed_file_commit(tmp_path):
     
     commit2 = repo.index.commit("Renamed Commit:2")    
 
-    changes = get_changed_files(repo= repo, commit = commit2)
+    changes = get_changed_files(commit = commit2)
 
     assert len(changes) == 1
     assert changes[0].path == "new_agent.py"

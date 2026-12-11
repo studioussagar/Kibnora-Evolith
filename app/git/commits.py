@@ -7,7 +7,7 @@ def retrieve_commit(repo: Repo, commit_id: str) -> Commit:
 
     return commit
 
-def get_changed_files(repo:Repo, commit:Commit)-> list[ChangedFile]:
+def get_changed_files( commit:Commit)-> list[ChangedFile]:
     if not commit.parents:
         diffs = commit.diff(NULL_TREE)
     else:

@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 from enum import Enum
 
-class Change_Types(Enum):
+class Change_Types(str, Enum):
     A = "A"
     M = "M"
     D = "D"
@@ -12,7 +12,7 @@ class ChangedFile(BaseModel):
     change_type: Change_Types
     old_path : str | None = None
 
-class Provenance(Enum):
+class Provenance(str, Enum):
     CK = "CK"
     Human = "Human"
     Other = "Other"
