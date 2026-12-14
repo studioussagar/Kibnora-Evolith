@@ -2,6 +2,11 @@ from pydantic import BaseModel, Field
 from enum import Enum
 from app.events.models import Change_Types
 
+class AnalysisStatus(str, Enum):
+    COMPLETED = "completed"
+    PARTIAL = "partial"
+    FAILED = "failed"
+
 class ParsedChange(BaseModel):
     path : str
     old_path : str|None = None
@@ -12,6 +17,8 @@ class ParsedChange(BaseModel):
     modified_symbols: list[str] = Field(default_factory=list)
     added_imports: list[str] = Field(default_factory=list)
     removed_imports: list[str] = Field(default_factory=list)
+    analysis_status: AnalysisStatus = AnalysisStatus.COMPLETED
+    errors: list[str] = Field(default_factory=list)
 
 class ChangeCategory(str, Enum):
     API = "API"
