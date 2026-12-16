@@ -46,10 +46,6 @@ class DetectedChange(BaseModel):
     parsed_change: ParsedChange
     assessments: list[CategoryAssessment] = Field(default_factory=list)
 
-class AnalysisStatus(str, Enum):
-    COMPLETED = "completed"
-    PARTIAL = "partial"
-    FAILED = "failed"
 
 class ChangeDetectionResult(BaseModel):
     commit_id: str
