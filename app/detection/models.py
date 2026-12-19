@@ -53,3 +53,6 @@ class ChangeDetectionResult(BaseModel):
     unclassified_files: list[str] = Field(default_factory=list)
     analysis_status: AnalysisStatus
     errors: list[str] = Field(default_factory=list)
+
+class LLMResponse(BaseModel):
+    assessments : list[CategoryAssessment] = Field(default_factory= list)
