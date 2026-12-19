@@ -4,4 +4,4 @@ from abc import ABC, abstractmethod
 class Interface(ABC):
     @abstractmethod
     def generate(self, request: LLMRequest)-> LLMResult:
-        ...
+        pass
