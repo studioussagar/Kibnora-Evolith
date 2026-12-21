@@ -2,7 +2,7 @@ from app.events.models import CommitEvent, ChangedFile
 from app.git.repository import open_repository
 from app.git.commits import retrieve_commit
 from app.detection.diff_parser import parse_file_diff
-from git import Repo, Commit
+from git import Commit
 from app.detection.models import ChangeDetectionResult, ParsedChange, DetectedChange,AnalysisStatus
 
 def retrieve_event_commit(event: CommitEvent) -> Commit:
