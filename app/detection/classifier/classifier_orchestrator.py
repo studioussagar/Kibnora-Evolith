@@ -20,7 +20,7 @@ def classify_multiple_changes(detection_result: ChangeDetectionResult, llm_class
         except (LLMTimeoutError,LLMResponseError,LLMProviderError) as e:
             llm_assessments = []
             detection_result.errors.append(f"LLM classification failed for {detected_change.path}: {e}")
-            llm_failure_occured = True
+            llm_failure_occurred = True
 
 
 
