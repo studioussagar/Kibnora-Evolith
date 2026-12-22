@@ -1,4 +1,5 @@
 import pytest
+from unittest.mock import Mock
 
 from app.detection.classifier.rule_based_classifier import (
     classify_change,
@@ -536,6 +537,9 @@ def test_no_duplicate_categories_in_assessments():
 
 def test_classify_multiple_changes_populates_assessments():
 
+    llm_classifier = Mock()
+    llm_classifier.classify.return_value = []
+
     parsed_change = create_parsed_change(
         path="app/api/routes.py"
     )
@@ -555,7 +559,7 @@ def test_classify_multiple_changes_populates_assessments():
         errors=[],
     )
 
-    result = classify_multiple_changes(detection_result)
+    result = classify_multiple_changes(detection_result = detection_result, llm_classifier= llm_classifier)
 
     assert result is detection_result
 
@@ -569,6 +573,9 @@ def test_classify_multiple_changes_populates_assessments():
 
 def test_classify_multiple_changes_preserves_analysis_status():
 
+    llm_classifier = Mock()
+    llm_classifier.classify.return_value = []
+    
     parsed_change = create_parsed_change(
         path="app/api/routes.py"
     )
@@ -588,7 +595,7 @@ def test_classify_multiple_changes_preserves_analysis_status():
         errors=["Parser failed"],
     )
 
-    result = classify_multiple_changes(detection_result)
+    result = classify_multiple_changes(detection_result = detection_result, llm_classifier= llm_classifier)
 
     assert result.analysis_status == AnalysisStatus.PARTIAL
     assert result.unclassified_files == ["broken.py"]
@@ -596,6 +603,9 @@ def test_classify_multiple_changes_preserves_analysis_status():
 
 
 def test_classify_multiple_changes_handles_empty_result():
+
+    llm_classifier = Mock()
+    llm_classifier.classify.return_value = []
 
     detection_result = ChangeDetectionResult(
         commit_id="commit123",
@@ -605,13 +615,16 @@ def test_classify_multiple_changes_handles_empty_result():
         errors=[],
     )
 
-    result = classify_multiple_changes(detection_result)
+    result = classify_multiple_changes(detection_result = detection_result, llm_classifier = llm_classifier)
 
     assert result.detected_changes == []
     assert result.analysis_status == AnalysisStatus.COMPLETED
 
 
 def test_classify_multiple_changes_handles_multiple_files():
+
+    llm_classifier = Mock()
+    llm_classifier.classify.return_value = []
 
     parsed_api = create_parsed_change(
         path="app/api/routes.py"
@@ -644,7 +657,7 @@ def test_classify_multiple_changes_handles_multiple_files():
         errors=[],
     )
 
-    result = classify_multiple_changes(detection_result)
+    result = classify_multiple_changes(detection_result = detection_result, llm_classifier= llm_classifier)
 
     assert len(result.detected_changes) == 2
 
