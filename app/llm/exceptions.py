@@ -12,3 +12,9 @@ class LLMTimeoutError(LLMError):
 
 class LLMResponseError(LLMError):
     pass
+
+class LLMQuotaExceededError(LLMProviderError):
+    pass
+
+class LLMRateLimitError(LLMProviderError):
+    pass

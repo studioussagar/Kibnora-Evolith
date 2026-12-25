@@ -6,7 +6,7 @@ import httpx2
 from dotenv import load_dotenv
 from app.llm.providers.base import Interface
 from app.llm.models import LLMConfig, LLMResult, LLMRequest
-from app.llm.exceptions import LLMConfigurationError, LLMProviderError, LLMResponseError, LLMTimeoutError
+from app.llm.exceptions import LLMConfigurationError, LLMProviderError, LLMResponseError, LLMTimeoutError, LLMQuotaExceededError, LLMRateLimitError
 
 
 class GeminiProvider(Interface):
@@ -93,6 +93,14 @@ class GeminiProvider(Interface):
         except errors.APIError as e:
             if e.code in (408, 504):
                 raise LLMTimeoutError(f"Gemini API timed out ({e.code})") from e
+            if e.code == 429:
+                error_message = str(e.message).lower()
+                daily_q_indicator = ("quota exceeded", "per day","daily limit","requests per day","free_tier_requests","per_day",)
+                if any(indicator in error_message for indicator in daily_q_indicator):
+                    raise LLMQuotaExceededError(f"Gemini Model Quota Exhausted ({e.code}):({e.message})") from e
+                raise LLMRateLimitError(f"Gemini Model Rate Limit ({e.code}):({e.message})") from e
             raise LLMProviderError(f"Gemini API error ({e.code}): {e.message}") from e
         except Exception as e:
             raise LLMProviderError(f"Gemini generation failed: {e}") from e
+
+    

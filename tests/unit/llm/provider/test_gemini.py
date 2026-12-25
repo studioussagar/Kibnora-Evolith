@@ -5,11 +5,14 @@ from unittest.mock import MagicMock
 import httpx2
 import pytest
 
+from google.genai import errors
 from pydantic import BaseModel
 
 from app.llm.models import LLMConfig, LLMRequest, LLMResult, LLMTask
 from app.llm.exceptions import (
     LLMProviderError,
+    LLMQuotaExceededError,
+    LLMRateLimitError,
     LLMResponseError,
     LLMTimeoutError,
 )
@@ -19,6 +22,13 @@ from app.llm.providers.gemini import GeminiProvider
 class SampleResponse(BaseModel):
     category: str
     confidence: float
+
+
+class MockGeminiAPIError(errors.APIError):
+    def __init__(self, code: int, message: str):
+        Exception.__init__(self, message)
+        self.code = code
+        self.message = message
 
 
 @pytest.fixture
@@ -133,6 +143,32 @@ def test_generate_raises_provider_error(provider, llm_request):
     )
 
     with pytest.raises(LLMProviderError):
+        provider.generate(llm_request)
+
+
+def test_generate_raises_quota_exceeded_error_for_daily_quota(
+    provider,
+    llm_request,
+):
+    provider.client.models.generate_content.side_effect = MockGeminiAPIError(
+        code=429,
+        message="Quota exceeded: requests per day limit reached.",
+    )
+
+    with pytest.raises(LLMQuotaExceededError):
+        provider.generate(llm_request)
+
+
+def test_generate_raises_rate_limit_error_for_temporary_rate_limit(
+    provider,
+    llm_request,
+):
+    provider.client.models.generate_content.side_effect = MockGeminiAPIError(
+        code=429,
+        message="Rate limit exceeded. Please retry shortly.",
+    )
+
+    with pytest.raises(LLMRateLimitError):
         provider.generate(llm_request)
 
 
